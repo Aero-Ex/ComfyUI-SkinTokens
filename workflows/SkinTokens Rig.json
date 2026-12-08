@@ -1,0 +1,430 @@
+{
+  "id": "9f7e1adf-67cf-440a-8666-b7da672f23c2",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Load3D",
+      "pos": [
+        40.000000000000014,
+        7.297949068542437
+      ],
+      "size": [
+        347.36163402701203,
+        601.7593185773092
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Resource Folder": "",
+        "Node name for S&R": "Load3D",
+        "Light Config": {
+          "intensity": 3,
+          "hdri": {
+            "enabled": false,
+            "hdriPath": "",
+            "showAsBackground": false,
+            "intensity": 1
+          }
+        },
+        "Scene Config": {
+          "showGrid": true,
+          "backgroundColor": "#282828",
+          "backgroundImage": "",
+          "backgroundRenderMode": "tiled",
+          "models": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "quaternion": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              }
+            }
+          ]
+        },
+        "Camera Config": {
+          "cameraType": "perspective",
+          "fov": 35,
+          "hasCustomUp": false,
+          "state": {
+            "position": {
+              "x": 1.5364824579517382,
+              "y": 0.6212308900655191,
+              "z": -1.7427972685875228
+            },
+            "target": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "zoom": 1,
+            "cameraType": "perspective",
+            "quaternion": {
+              "x": -0.046044939236792516,
+              "y": 0.9274734726976015,
+              "z": 0.12185439690921764,
+              "w": 0.3504630179731131
+            },
+            "fov": 35,
+            "aspect": 1,
+            "near": 0.01,
+            "far": 10000,
+            "frustum": {
+              "left": -5,
+              "right": 5,
+              "top": 5,
+              "bottom": -5
+            }
+          }
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "mesh_path",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "normal",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "links": null
+        },
+        {
+          "name": "recording_video",
+          "type": "VIDEO",
+          "links": null
+        },
+        {
+          "name": "model_3d",
+          "type": "FILE_3D",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "model_3d_info",
+          "type": "LOAD3D_MODEL_INFO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "3d/ip-nier-automata__2b__concept__tpose.glb",
+        "upload3dmodel",
+        "uploadExtraResources",
+        "clear",
+        "",
+        1024,
+        1024
+      ],
+      "widgets_values_named": {
+        "model_file": "3d/ip-nier-automata__2b__concept__tpose.glb",
+        "upload 3d model": "upload3dmodel",
+        "upload extra resources": "uploadExtraResources",
+        "clear": "clear",
+        "image": "",
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    {
+      "id": 2,
+      "type": "SkinTokensModelLoader",
+      "pos": [
+        40,
+        700
+      ],
+      "size": [
+        300,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SkinTokensModelLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "SKINTOKENS_MODEL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "widgets_values": [
+        "skintokens_bf16.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "skintokens_bf16.safetensors"
+      }
+    },
+    {
+      "id": 3,
+      "type": "SkinTokensGenerator",
+      "pos": [
+        521.4739263400996,
+        180
+      ],
+      "size": [
+        300,
+        294
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SkinTokensGenerator"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "SKINTOKENS_MODEL",
+          "link": 2
+        },
+        {
+          "name": "model_3d",
+          "type": "MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_STL,FILE_3D",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D_GLB",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "widgets_values": [
+        451589160430747,
+        "randomize",
+        10,
+        5,
+        0.95,
+        1,
+        2,
+        false,
+        "mixamo",
+        false,
+        "articulation"
+      ],
+      "widgets_values_named": {
+        "seed": 451589160430747,
+        "control_after_generate": "randomize",
+        "num_beams": 10,
+        "top_k": 5,
+        "top_p": 0.95,
+        "temperature": 1,
+        "repetition_penalty": 2,
+        "use_skeleton": false,
+        "bone_names": "mixamo",
+        "postprocess": false,
+        "skeleton_style": "articulation"
+      }
+    },
+    {
+      "id": 4,
+      "type": "SaveGLB",
+      "pos": [
+        923.1807609057417,
+        105
+      ],
+      "size": [
+        400,
+        550
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Light Config": {
+          "intensity": 2.4000000000000004,
+          "hdri": {
+            "enabled": false,
+            "hdriPath": "",
+            "showAsBackground": false,
+            "intensity": 1
+          }
+        },
+        "Scene Config": {
+          "showGrid": true,
+          "backgroundColor": "#282828",
+          "backgroundImage": "",
+          "backgroundRenderMode": "tiled",
+          "models": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "quaternion": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              }
+            }
+          ]
+        },
+        "Last Time Model File": "3d/skintokens_00003_.glb",
+        "Last Time Model Folder": "output",
+        "Camera Config": {
+          "cameraType": "perspective",
+          "fov": 35,
+          "state": {
+            "position": {
+              "x": 1.9297259713738546,
+              "y": 0.32329758977693074,
+              "z": -0.15706922834236955
+            },
+            "target": {
+              "x": -1.8364819387439724e-9,
+              "y": 6.110452754892749e-9,
+              "z": 2.859868813986921e-9
+            },
+            "zoom": 1,
+            "cameraType": "perspective",
+            "quaternion": {
+              "x": -0.05601080120904062,
+              "y": 0.7327154787334857,
+              "z": 0.060755008393091184,
+              "w": 0.6754995531659777
+            },
+            "fov": 35,
+            "aspect": 1.3934740882917467,
+            "near": 0.01,
+            "far": 10000,
+            "frustum": {
+              "left": -5,
+              "right": 5,
+              "top": 5,
+              "bottom": -5
+            }
+          }
+        },
+        "Model Config": {
+          "upDirection": "original",
+          "materialMode": "original",
+          "showSkeleton": false,
+          "gizmo": {
+            "enabled": false,
+            "mode": "translate",
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          }
+        }
+      },
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D",
+          "link": 3
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [
+        "3d/skintokens",
+        ""
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "3d/skintokens",
+        "image": ""
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      6,
+      3,
+      1,
+      "FILE_3D"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "SKINTOKENS_MODEL"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "FILE_3D_GLB"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.3995876652361268,
+      "offset": [
+        291.82774715147593,
+        448.64088713811776
+      ]
+    },
+    "frontendVersion": "1.61.13",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
